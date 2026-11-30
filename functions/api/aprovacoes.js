@@ -15,6 +15,7 @@ const json = (data, status = 200) =>
 const limpa = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 function usuario(request, env) {
+  if (!env.DB) return { erro: json({ erro: "banco não configurado (binding DB)" }, 500) };
   const email = request.headers.get("Cf-Access-Authenticated-User-Email");
   if (env.REQUIRE_ACCESS === "1" && !email) return { erro: json({ erro: "acesso não autorizado" }, 401) };
   return { email };

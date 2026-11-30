@@ -7,5 +7,5 @@
 
 - `functions/api/aprovacoes.js` — GET/POST de aprovações, grava no D1 `duarq-portal` (binding `DB`).
 - `quartz/static/aprovar.html` — página de aprovação (`/static/aprovar?projeto=…&atividade=…`).
-- `wrangler.toml.exemplo` — renomear para `wrangler.toml` e preencher `name` com o nome do projeto no Cloudflare Pages.
+- `wrangler.toml` — projeto `sitedu`: binding D1 `DB` e `REQUIRE_ACCESS=1` (produção e prévias).
 - Build command no Cloudflare Pages (v5): `npx quartz plugin install && npx quartz build`, output `public`.

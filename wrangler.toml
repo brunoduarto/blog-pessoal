@@ -1,6 +1,7 @@
 # Configuração do Cloudflare Pages (bindings das Functions).
-# "name" precisa ser o nome do projeto no Cloudflare Pages.
-name = "PAGES_PROJECT_NAME"
+# Projeto Cloudflare Pages "sitedu" (du.art.br). Com este arquivo, bindings e variáveis
+# valem para produção e prévias, e o painel passa a mostrá-los como somente leitura.
+name = "sitedu"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "./public"
 
@@ -8,3 +9,6 @@ pages_build_output_dir = "./public"
 binding = "DB"
 database_name = "duarq-portal"
 database_id = "d657fb53-6713-471a-a89e-fc57639594d3"
+
+[vars]
+REQUIRE_ACCESS = "1"
