@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>aprovações · estúdio duarq</title>
+<style>
+  :root { --accent: #b4532a; --bg: #faf8f8; --fg: #2b2b2b; --muted: #727272; --line: #e5e5e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #ebebec; --muted: #9a9a9a; --line: #393639; } }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); max-width: 960px; margin: 2.5rem auto; padding: 0 1.2rem; line-height: 1.45; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; } .sub { color: var(--muted); margin: 0 0 1.5rem; }
+  .filtros { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  select, input { padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; }
+  .resumo { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0 0 1.2rem; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: .7rem 1rem; min-width: 150px; }
+  .card b { display: block; font-size: 1.4rem; } .card span { color: var(--muted); font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .tag { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; color: #fff; }
+  .aprovado { background: #3c8d5a; } .ajustes { background: var(--accent); }
+  .meta { color: var(--muted); font-size: .8rem; } .erro { color: #c0392b; }
+</style>
+</head>
+<body>
+<h1>aprovações</h1>
+<p class="sub">registros dos portais de cliente (banco duarq-portal). Página só para o escritório.</p>
+<div class="resumo" id="resumo"></div>
+<div class="filtros">
+  <select id="fProjeto"><option value="">todos os projetos</option></select>
+  <select id="fDecisao"><option value="">todas as decisões</option><option value="aprovado">aprovado</option><option value="ajustes">ajustes</option></select>
+  <input id="fTexto" type="search" placeholder="buscar atividade ou comentário">
+</div>
+<table>
+  <thead><tr><th>quando</th><th>projeto</th><th>atividade</th><th>decisão</th><th>comentário</th><th>quem</th></tr></thead>
+  <tbody id="linhas"><tr><td colspan="6" class="meta">carregando…</td></tr></tbody>
+</table>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let dados = [];
+  function desenhar() {
+    const p = $("fProjeto").value, d = $("fDecisao").value, q = $("fTexto").value.toLowerCase();
+    const r = dados.filter((x) => (!p || x.projeto === p) && (!d || x.decisao === d) &&
+      (!q || (x.atividade + " " + (x.comentario || "")).toLowerCase().includes(q)));
+    $("linhas").innerHTML = r.length ? r.map((x) => `<tr><td class="meta">${new Date(x.criado_em).toLocaleString("pt-BR")}</td><td>${esc(x.projeto)}</td><td>${esc(x.atividade)}</td><td><span class="tag ${esc(x.decisao)}">${esc(x.decisao)}</span></td><td>${esc(x.comentario)}</td><td class="meta">${esc(x.autor)}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="meta">nenhum registro.</td></tr>`;
+  }
+  (async () => {
+    try {
+      const r = await fetch("/api/aprovacoes"); const j = await r.json();
+      if (!r.ok) throw new Error(j.erro || r.status);
+      dados = j.registros;
+      const projs = [...new Set(dados.map((x) => x.projeto))].sort();
+      $("fProjeto").innerHTML += projs.map((p) => `<option>${esc(p)}</option>`).join("");
+      const ap = dados.filter((x) => x.decisao === "aprovado").length;
+      $("resumo").innerHTML = `<div class="card"><b>${dados.length}</b><span>registros</span></div><div class="card"><b>${ap}</b><span>aprovações</span></div><div class="card"><b>${dados.length - ap}</b><span>pedidos de ajuste</span></div><div class="card"><b>${projs.length}</b><span>projetos</span></div>`;
+      desenhar();
+    } catch (e) { $("linhas").innerHTML = `<tr><td colspan="6" class="erro">não foi possível carregar (${esc(e.message)}). É preciso estar logado com o e-mail do escritório.</td></tr>`; }
+  })();
+  ["fProjeto", "fDecisao", "fTexto"].forEach((id) => $(id).addEventListener("input", desenhar));
+</script>
+</body>
+</html>

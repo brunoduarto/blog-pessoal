@@ -12,3 +12,4 @@ database_id = "d657fb53-6713-471a-a89e-fc57639594d3"
 
 [vars]
 REQUIRE_ACCESS = "1"
+ADMIN_EMAILS = "brunoduarto@gmail.com"

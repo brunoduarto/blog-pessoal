@@ -1,14 +1,13 @@
 ---
-title: portal · Elma Maria
+title: "portal · Elma Maria"
 publish: true
-password: teste
 unlisted: true
 comments: false
 cliente: "[[Elma Maria]]"
 ---
 
 > [!info] área do cliente
-> protegida pelo Cloudflare Access (login por e-mail) e cifrada no site. Só aparecem as etapas com `publico: true`.
+> protegida pelo Cloudflare Access: só o e-mail deste cliente (e o escritório) entra. Aparecem apenas as etapas com `publico: true`.
 
 ## andamento
 ![[Elma Maria#progresso]]
