@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
@@ -25,3 +26,53 @@ table.duarq-prog-tabela td:first-child { width: 14em; color: var(--gray); }
 .canvas-node-content .collapse-indicator { display: none; }
 .canvas-node-text .canvas-node-content { white-space: normal; }
 .canvas-node-content li { margin: 0.1em 0; }
+
+// barra lateral esquerda recolhida: fica uma faixa fina na borda e abre com o mouse.
+// Só em telas com mouse (hover real) e acima da largura de celular; no toque continua como antes.
+// Usa `left` e não `transform`, para não quebrar o painel de busca (position: fixed).
+$faixa: 14px;
+@media all and (hover: hover) and (pointer: fine) and (min-width: #{map.get($breakpoints, mobile)}) {
+  .page > #quartz-body {
+    grid-template-columns: 0 minmax(0, 1fr) #{$sidePanelWidth};
+    @media all and ($tablet) {
+      grid-template-columns: 0 minmax(0, 1fr);
+    }
+    & .sidebar.left {
+      position: fixed;
+      top: 0;
+      left: calc(#{$faixa} - #{$sidePanelWidth});
+      width: $sidePanelWidth;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+      background: var(--light);
+      border-right: 1px solid var(--lightgray);
+      transition: left 0.2s ease, box-shadow 0.2s ease;
+      & > * {
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      &::after {
+        // marcador na faixa: três pontinhos verticais
+        content: "⋮";
+        position: absolute;
+        right: 2px;
+        top: 50vh;
+        color: var(--gray);
+        font-size: 1rem;
+        pointer-events: none;
+      }
+      &:hover,
+      &:focus-within {
+        left: 0;
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+        & > * {
+          opacity: 1;
+        }
+        &::after {
+          content: none;
+        }
+      }
+    }
+  }
+}

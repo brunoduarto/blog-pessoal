@@ -13,6 +13,8 @@ configuration:
     - private
     - templates
     - .obsidian
+    # embute dados de um projeto de cliente; fica só no Obsidian
+    - "mapa - projeto arquitetônico.canvas"
   theme:
     fontOrigin: googleFonts
     cdnCaching: true

@@ -266,6 +266,9 @@ export function readFrontmatterData(
   }
 }
 
+/** duarq: notas nestas pastas ficam unlisted por padrão (ver functions/ para o controle de acesso). */
+const PASTAS_PRIVADAS = ["04 projetos/", "09 databases/", "portal/"]
+
 export const Frontmatter: QuartzTransformerPlugin<FrontmatterConfig> = (userOpts) => {
   const opts = { ...frontmatterDefaults, ...userOpts }
   return {
@@ -298,6 +301,13 @@ export const Frontmatter: QuartzTransformerPlugin<FrontmatterConfig> = (userOpts
                 ...(file.data.frontmatterLinks ?? []),
                 ...frontmatterLinks,
               ]
+            }
+
+            // duarq: pastas privadas saem de busca, explorer, grafo, backlinks, sitemap e RSS.
+            // O HTML continua existindo; quem bloqueia o acesso é o Cloudflare Access + functions/.
+            const rel = String(file.data.relativePath ?? "")
+            if (PASTAS_PRIVADAS.some((p) => rel.startsWith(p)) && data.unlisted === undefined) {
+              ;(data as Record<string, unknown>).unlisted = true
             }
 
             file.data.frontmatter = data as QuartzPluginData["frontmatter"]

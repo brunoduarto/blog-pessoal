@@ -5,4 +5,4 @@ publish: true
 notas, projetos e experimentos de Bruno Duarte.
 
 - [[saites|sobre sites pessoais]]
-- [[projetos]] — demonstração do sistema de projetos do estúdio duarq (dados fictícios)
+- área de clientes: cada cliente entra no próprio portal com login por e-mail (link enviado pelo estúdio duarq)
