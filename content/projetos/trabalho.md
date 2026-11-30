@@ -1,3 +1,0 @@
-# 📐 trabalho
-
-- [[projetos arquitetônicos]]

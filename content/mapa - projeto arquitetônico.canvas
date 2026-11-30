@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"n078","type":"file","file":"04 projetos/lista/Beatriz Albuquerque.md","x":-160,"y":-40,"width":320,"height":80,"color":"6"},
+		{"id":"n079","type":"text","text":"**resumo do projeto**\ndescrição, programa","x":-139,"y":-410,"width":280,"height":110,"color":"1"},
+		{"id":"n080","type":"text","text":"**documentos do terreno**\nmatrícula, IPTU, levantamento","x":255,"y":-304,"width":280,"height":110,"color":"2"},
+		{"id":"n081","type":"text","text":"**fontes / referências**","x":420,"y":-50,"width":280,"height":110,"color":"3"},
+		{"id":"n082","type":"text","text":"**contrato**\nproposta, aditivos","x":255,"y":204,"width":280,"height":110,"color":"4"},
+		{"id":"n083","type":"text","text":"**follow-ups**\ncliente · empreiteira · consultores · vendedores","x":-139,"y":310,"width":280,"height":110,"color":"5"},
+		{"id":"n084","type":"text","text":"**atas**\n![[atas.base#deste projeto]]","x":-535,"y":204,"width":280,"height":110,"color":"6"},
+		{"id":"n085","type":"text","text":"**atividades**\n54 itens em 5 fases","x":-700,"y":-49,"width":280,"height":110,"color":"1"},
+		{"id":"n086","type":"text","text":"**tarefas (TaskNotes)**\n`projects: [[Beatriz Albuquerque]]`","x":-535,"y":-304,"width":280,"height":110,"color":"2"}
+	],
+	"edges":[
+		{"id":"e056","fromNode":"n078","fromSide":"top","toNode":"n079","toSide":"bottom","toEnd":"arrow","color":"1"},
+		{"id":"e057","fromNode":"n078","fromSide":"top","toNode":"n080","toSide":"bottom","toEnd":"arrow","color":"2"},
+		{"id":"e058","fromNode":"n078","fromSide":"right","toNode":"n081","toSide":"left","toEnd":"arrow","color":"3"},
+		{"id":"e059","fromNode":"n078","fromSide":"bottom","toNode":"n082","toSide":"top","toEnd":"arrow","color":"4"},
+		{"id":"e060","fromNode":"n078","fromSide":"bottom","toNode":"n083","toSide":"top","toEnd":"arrow","color":"5"},
+		{"id":"e061","fromNode":"n078","fromSide":"bottom","toNode":"n084","toSide":"top","toEnd":"arrow","color":"6"},
+		{"id":"e062","fromNode":"n078","fromSide":"left","toNode":"n085","toSide":"right","toEnd":"arrow","color":"1"},
+		{"id":"e063","fromNode":"n078","fromSide":"top","toNode":"n086","toSide":"bottom","toEnd":"arrow","color":"2"}
+	]
+}

@@ -8,6 +8,7 @@ configuration:
     provider: plausible
   locale: pt-BR
   baseUrl: du.art.br
+  publishAssets: referenced
   ignorePatterns:
     - private
     - templates
@@ -112,7 +113,7 @@ plugins:
       theme: default
       mode: both
   - source: "@quartz-community/explicit-publish"
-    enabled: false
+    enabled: true
   - source: "@quartz-community/unlisted-pages"
     enabled: true
     options: {}

@@ -1,0 +1,93 @@
+filters:
+  and:
+  - file.hasTag("todo")
+  - '!file.hasTag("atividade")'
+formulas:
+  prazo: if(note.due, note.due.relative(), "")
+  atrasada: if(note.due && note.status != "done", note.due < today(), false)
+properties:
+  file.name:
+    displayName: tarefa
+  assignees:
+    displayName: responsável
+  projects:
+    displayName: vínculo
+  priority:
+    displayName: prioridade
+  due:
+    displayName: prazo
+  formula.prazo:
+    displayName: quando
+views:
+- type: kanban
+  name: quadro
+  groupBy:
+    property: status
+    direction: ASC
+  groupOrder:
+  - open
+  - in-progress
+  - done
+  order:
+  - file.name
+  - priority
+  - due
+  - assignees
+- type: table
+  name: abertas por responsável
+  filters:
+    and:
+    - status != "done"
+  groupBy:
+    property: assignees
+    direction: ASC
+  order:
+  - file.name
+  - priority
+  - due
+  - formula.prazo
+  - projects
+  sort:
+  - property: due
+    direction: ASC
+- type: table
+  name: atrasadas
+  filters:
+    and:
+    - formula.atrasada
+  order:
+  - file.name
+  - due
+  - assignees
+  - projects
+- type: table
+  name: deste vínculo
+  filters:
+    and:
+    - or:
+      - file.hasLink(this.file)
+      - projects.contains(this.file)
+  order:
+  - file.name
+  - status
+  - priority
+  - due
+  - assignees
+  sort:
+  - property: due
+    direction: ASC
+- type: table
+  name: deste projeto
+  filters:
+    and:
+    - or:
+      - file.hasLink(this.file)
+      - projects.contains(this.file)
+  order:
+  - file.name
+  - status
+  - priority
+  - due
+  sort:
+  - property: due
+    direction: ASC

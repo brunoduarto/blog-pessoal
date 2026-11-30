@@ -1,5 +1,8 @@
 # scripts de publicação do vault
 
+O conteúdo de `content/` agora espelha o vault **duarq** (`D:\Google Drive\Vaults do Obsidian\duarq`): só notas com `publish: true`, nos mesmos caminhos. O caminho normal é publicar pelo plugin Quartz Syncer; `publish_local.py <vault> content` faz o mesmo localmente (inclui dataviewjs → HTML).
+
+
 - `dv_static.py <pasta>` — troca blocos `dataviewjs` por HTML estático (barras de progresso).
 - `gen_portal.py <pasta projetos> "<Projeto>" <arquivo portal> [domínio]` — gera a tabela "aprovar ou comentar" do portal de um cliente, só com atividades `publico: true`.
 

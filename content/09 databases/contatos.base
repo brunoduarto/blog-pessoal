@@ -1,0 +1,93 @@
+filters:
+  and:
+    - file.inFolder("03 clientes/contatos")
+formulas:
+  aniversario_este_ano: if(note.data_nascimento, date(today().format("YYYY") + "-" + note.data_nascimento.format("MM-DD")), "")
+  proximo_aniversario: if(note.data_nascimento, if(formula.aniversario_este_ano < today(), formula.aniversario_este_ano + "12M", formula.aniversario_este_ano), "")
+  dias_para_aniversario: if(note.data_nascimento, (formula.proximo_aniversario - today()).days, "")
+  ano_contato: if(note.data_contato, note.data_contato.year, "sem data")
+  dias_desde_contato: if(note.data_contato, (today() - note.data_contato).days, "")
+  whatsapp: if(note.telefone, link("https://wa.me/55" + note.telefone.replace(/\D/g, ""), "whatsapp"), "")
+properties:
+  file.name:
+    displayName: nome
+  tipo_de_projeto:
+    displayName: tipo de projeto
+  formula.proximo_aniversario:
+    displayName: aniversário
+  formula.dias_para_aniversario:
+    displayName: faltam (dias)
+  formula.ano_contato:
+    displayName: ano
+  formula.dias_desde_contato:
+    displayName: dias desde o contato
+views:
+  - type: kanban
+    name: funil
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Prospects
+      - Lead
+      - Proposta Enviada
+      - Negociação
+      - Cliente Ativo
+      - Cliente Finalizado
+      - Lead Arquivado
+    order:
+      - file.name
+      - tipo_de_projeto
+      - origem
+      - cidade
+  - type: table
+    name: todos
+    order:
+      - file.name
+      - status
+      - tipo_de_projeto
+      - origem
+      - cidade
+      - telefone
+      - formula.whatsapp
+      - email
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: por ano
+    groupBy:
+      property: formula.ano_contato
+      direction: DESC
+    order:
+      - file.name
+      - status
+      - tipo_de_projeto
+      - data_contato
+      - formula.dias_desde_contato
+  - type: table
+    name: clientes ativos
+    filters:
+      and:
+        - status == "Cliente Ativo"
+    order:
+      - file.name
+      - tipo_de_projeto
+      - cidade
+      - data_fechamento
+      - telefone
+      - formula.whatsapp
+  - type: table
+    name: aniversários
+    filters:
+      and:
+        - note.data_nascimento
+        - formula.dias_para_aniversario <= 30
+    order:
+      - file.name
+      - formula.proximo_aniversario
+      - formula.dias_para_aniversario
+      - telefone
+    sort:
+      - property: formula.dias_para_aniversario
+        direction: ASC

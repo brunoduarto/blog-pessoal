@@ -1,6 +1,8 @@
 ---
-title: Welcome to Quartz
+title: du.art.br
+publish: true
 ---
+notas, projetos e experimentos de Bruno Duarte.
 
-This is a blank Quartz installation.
-See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+- [[saites|sobre sites pessoais]]
+- [[projetos]] — demonstração do sistema de projetos do estúdio duarq (dados fictícios)
