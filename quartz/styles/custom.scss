@@ -37,6 +37,11 @@ $faixa: 14px;
     @media all and ($tablet) {
       grid-template-columns: 0 minmax(0, 1fr);
     }
+    // com a barra fora do fluxo, o conteúdo cairia na 1ª coluna (0px); fixa na coluna do meio
+    & > .center {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
     & .sidebar.left {
       position: fixed;
       top: 0;
