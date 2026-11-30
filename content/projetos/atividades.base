@@ -1,0 +1,132 @@
+filters:
+  and:
+  - file.hasTag("atividade")
+formulas:
+  etapa: if(note.fase.contains("Estudos preliminares"), "1 · Estudos preliminares", if(note.fase.contains("Bases e rascunhos"), "2 · Bases e rascunhos", if(note.fase.contains("Desenvolvimento de projeto"), "3 · Desenvolvimento de projeto", if(note.fase.contains("Documentos de construção"), "4 · Documentos de construção", if(note.fase.contains("Acompanhamento de obra"), "5 · Acompanhamento de obra", "6 · sem fase")))))
+  situacao: if(note.status == "done", "✔ feita", if(note.status == "in-progress", "◐ em andamento", "○ aberta"))
+  prazo: if(note.due, note.due.format("DD/MM/YY") + " · " + note.due.relative(), "")
+properties:
+  file.name:
+    displayName: atividade
+  formula.etapa:
+    displayName: fase
+  formula.situacao:
+    displayName: situação
+  priority:
+    displayName: prioridade
+  projects:
+    displayName: projeto
+  formula.prazo:
+    displayName: prazo
+  assignees:
+    displayName: responsável
+views:
+- type: table
+  name: deste projeto - por fase
+  filters:
+    and:
+    - or:
+      - file.hasLink(this.file)
+      - projects.contains(this.file)
+  groupBy:
+    property: formula.etapa
+    direction: ASC
+  order:
+  - file.name
+  - formula.situacao
+  - priority
+  - tipo
+  - formula.prazo
+  - assignees
+  sort:
+  - property: status
+    direction: DESC
+  - property: priority
+    direction: ASC
+- type: kanban
+  name: deste projeto - quadro
+  filters:
+    and:
+    - or:
+      - file.hasLink(this.file)
+      - projects.contains(this.file)
+  groupBy:
+    property: status
+    direction: ASC
+  groupOrder:
+  - open
+  - in-progress
+  - done
+  order:
+  - file.name
+  - priority
+  - formula.etapa
+  - due
+- type: table
+  name: deste projeto - P1 abertas
+  filters:
+    and:
+    - or:
+      - file.hasLink(this.file)
+      - projects.contains(this.file)
+    - status != "done"
+    - priority == "P1"
+  order:
+  - file.name
+  - formula.etapa
+  - formula.situacao
+  - formula.prazo
+- type: table
+  name: abertas - todos os projetos
+  filters:
+    and:
+    - status != "done"
+  groupBy:
+    property: projects
+    direction: ASC
+  order:
+  - file.name
+  - formula.etapa
+  - priority
+  - formula.situacao
+  - formula.prazo
+  sort:
+  - property: priority
+    direction: ASC
+- type: table
+  name: por fase - todos os projetos
+  groupBy:
+    property: formula.etapa
+    direction: ASC
+  order:
+  - file.name
+  - projects
+  - formula.situacao
+  - priority
+- type: kanban
+  name: quadro - todos os projetos
+  groupBy:
+    property: status
+    direction: ASC
+  groupOrder:
+  - open
+  - in-progress
+  - done
+  order:
+  - file.name
+  - projects
+  - priority
+- type: table
+  name: com prazo
+  filters:
+    and:
+    - note.due
+    - status != "done"
+  order:
+  - file.name
+  - projects
+  - formula.prazo
+  - priority
+  sort:
+  - property: due
+    direction: ASC

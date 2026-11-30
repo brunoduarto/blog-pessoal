@@ -1,3 +1,20 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// barras de progresso (estáticas, vindas do vault "projetos arquitetônicos")
+.duarq-prog {
+  position: relative; height: 18px; min-width: 140px;
+  background: var(--lightgray); border-radius: 999px; overflow: hidden;
+}
+.duarq-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d08a5c, #b4532a); }
+.duarq-prog span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: .75em; font-weight: 600; color: var(--dark);
+}
+.duarq-prog-mini { min-width: 70px; height: 14px; }
+.duarq-prog-total { display: grid; grid-template-columns: 9em 1fr; align-items: center; gap: 12px; margin: .4em 0 1em; }
+.duarq-prog-total .duarq-prog { height: 22px; }
+table.duarq-prog-tabela { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+table.duarq-prog-tabela td { border: none; padding: 2px 8px; }
+table.duarq-prog-tabela td:first-child { width: 14em; color: var(--gray); }
