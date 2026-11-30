@@ -18,3 +18,10 @@
 table.duarq-prog-tabela { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
 table.duarq-prog-tabela td { border: none; padding: 2px 8px; }
 table.duarq-prog-tabela td:first-child { width: 14em; color: var(--gray); }
+
+// canvas: cabeçalhos dentro de cartões de texto (o margin padrão empurrava o texto para fora do cartão)
+.canvas-node-content :is(h1, h2, h3, h4, h5, h6) { margin: 0; line-height: 1.2; }
+.canvas-node-content :is(p, ul, ol) { margin-top: 0; }
+.canvas-node-content .collapse-indicator { display: none; }
+.canvas-node-text .canvas-node-content { white-space: normal; }
+.canvas-node-content li { margin: 0.1em 0; }

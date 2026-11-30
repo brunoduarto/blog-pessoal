@@ -1,0 +1,10 @@
+# Configuração do Cloudflare Pages (bindings das Functions).
+# "name" precisa ser o nome do projeto no Cloudflare Pages.
+name = "PAGES_PROJECT_NAME"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duarq-portal"
+database_id = "d657fb53-6713-471a-a89e-fc57639594d3"

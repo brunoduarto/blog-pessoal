@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>aprovar etapa · estúdio duarq</title>
+<style>
+  :root { --accent: #b4532a; --bg: #faf8f8; --fg: #2b2b2b; --muted: #727272; --line: #e5e5e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #ebebec; --muted: #9a9a9a; --line: #393639; } }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); max-width: 640px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.5; }
+  h1 { font-size: 1.4rem; margin: 0 0 .2rem; } .sub { color: var(--muted); margin: 0 0 2rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin: 0 0 1.5rem; }
+  label { display: block; margin: .5rem 0 .2rem; font-size: .9rem; color: var(--muted); }
+  input[type=text], textarea { width: 100%; box-sizing: border-box; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; }
+  .opcoes { display: flex; gap: 1.2rem; margin: .3rem 0 .6rem; }
+  button { margin-top: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .msg { margin-top: .8rem; font-size: .9rem; } .erro { color: #c0392b; }
+  ul.hist { list-style: none; padding: 0; } ul.hist li { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  .tag { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; margin-right: .4rem; color: #fff; }
+  .aprovado { background: #3c8d5a; } .ajustes { background: var(--accent); }
+  .meta { color: var(--muted); font-size: .8rem; } a { color: var(--accent); }
+</style>
+</head>
+<body>
+<h1 id="titulo">aprovar etapa</h1>
+<p class="sub" id="sub"></p>
+
+<form id="form">
+  <fieldset>
+    <div class="opcoes">
+      <label><input type="radio" name="decisao" value="aprovado" required> aprovar</label>
+      <label><input type="radio" name="decisao" value="ajustes"> pedir ajustes</label>
+    </div>
+    <label for="comentario">comentário (opcional)</label>
+    <textarea id="comentario" rows="4" maxlength="2000"></textarea>
+    <label for="autor">seu nome</label>
+    <input type="text" id="autor" maxlength="120">
+    <button type="submit" id="enviar">enviar</button>
+    <div class="msg" id="msg"></div>
+  </fieldset>
+</form>
+
+<h2 style="font-size:1.05rem">histórico</h2>
+<ul class="hist" id="hist"><li class="meta">carregando…</li></ul>
+<p><a href="javascript:history.back()">← voltar</a></p>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const projeto = q.get("projeto") || "", atividade = q.get("atividade") || "";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  $("titulo").textContent = atividade || "aprovar etapa";
+  $("sub").textContent = projeto ? "projeto " + projeto : "faltam os parâmetros ?projeto= e ?atividade=";
+  try { $("autor").value = localStorage.getItem("duarq-autor") || ""; } catch {}
+
+  async function carregar() {
+    try {
+      const r = await fetch(`/api/aprovacoes?projeto=${encodeURIComponent(projeto)}&atividade=${encodeURIComponent(atividade)}`);
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro || r.status);
+      $("hist").innerHTML = d.registros.length
+        ? d.registros.map((x) => `<li><span class="tag ${esc(x.decisao)}">${x.decisao === "aprovado" ? "aprovado" : "ajustes"}</span>${esc(x.comentario)}<div class="meta">${esc(x.autor)} · ${new Date(x.criado_em).toLocaleString("pt-BR")}</div></li>`).join("")
+        : `<li class="meta">nenhum registro ainda.</li>`;
+    } catch (e) { $("hist").innerHTML = `<li class="erro">não foi possível carregar (${esc(e.message)})</li>`; }
+  }
+
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const decisao = document.querySelector("input[name=decisao]:checked")?.value;
+    const autor = $("autor").value.trim();
+    try { localStorage.setItem("duarq-autor", autor); } catch {}
+    $("enviar").disabled = true; $("msg").textContent = "enviando…"; $("msg").className = "msg";
+    try {
+      const r = await fetch("/api/aprovacoes", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ projeto, atividade, decisao, comentario: $("comentario").value, autor }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro || r.status);
+      $("msg").textContent = "registrado. obrigado!"; $("comentario").value = ""; carregar();
+    } catch (e) { $("msg").textContent = "erro: " + e.message; $("msg").className = "msg erro"; }
+    finally { $("enviar").disabled = false; }
+  });
+  if (projeto && atividade) carregar(); else { $("form").hidden = true; $("hist").innerHTML = ""; }
+</script>
+</body>
+</html>
