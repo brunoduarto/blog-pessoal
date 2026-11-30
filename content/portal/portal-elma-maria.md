@@ -2,6 +2,7 @@
 title: portal · Elma Maria
 password: teste
 unlisted: true
+comments: false
 ---
 
 > [!info] página de teste

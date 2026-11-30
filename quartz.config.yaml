@@ -208,10 +208,19 @@ plugins:
       priority: 5
       condition: not-index
   - source: "@quartz-community/comments"
-    enabled: false
+    enabled: true
     options:
       provider: giscus
-      options: {}
+      options:
+        repo: brunoduarto/blog-pessoal
+        repoId: R_kgDOPx1vHw
+        category: Announcements
+        categoryId: DIC_kwDOPx1vH84DMWEa
+        lang: pt
+        mapping: pathname
+        strict: true
+        reactionsEnabled: true
+        inputPosition: top
     layout:
       position: afterBody
       priority: 10
