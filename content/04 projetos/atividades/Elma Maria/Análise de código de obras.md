@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Acessos preliminares - Layout das ruas|<<]] · [[04 projetos/atividades/Elma Maria/Contrato + Proposta|>>]] %%nav%%
+
 ## notas
 Link to your code checklist here...
 

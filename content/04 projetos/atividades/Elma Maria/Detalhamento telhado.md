@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Cortes 1-50|<<]] · [[04 projetos/atividades/Elma Maria/Elevações 1-50|>>]] %%nav%%
+
 ## notas
 
 

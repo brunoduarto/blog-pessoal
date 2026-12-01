@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Guia de conceito e partido|<<]] · [[04 projetos/atividades/Elma Maria/Programação|>>]] %%nav%%
+
 ## notas
 List utilities + standards that exist or are accessible to the site.
 

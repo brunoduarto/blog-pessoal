@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Estudos de forma, diretrizes e conceitos|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Rascunhos - Diagramas de terreno|>>]] %%nav%%
+
 ## notas
 
 

@@ -17,6 +17,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Reuniões semanais|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Licenciamento prefeitura|>>]] %%nav%%
+
 ## notas
 
 

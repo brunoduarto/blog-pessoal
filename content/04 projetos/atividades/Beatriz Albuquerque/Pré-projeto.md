@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Programação|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Revisão de orçamento|>>]] %%nav%%
+
 ## notas
 
 

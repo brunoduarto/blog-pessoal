@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Contratação empresa execução|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Licenciamento|>>]] %%nav%%
+
 ## notas
 
 

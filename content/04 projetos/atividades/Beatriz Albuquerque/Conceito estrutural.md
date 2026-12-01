@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Processos topográficos|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Estudos de forma, diretrizes e conceitos|>>]] %%nav%%
+
 ## notas
 
 

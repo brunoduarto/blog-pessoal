@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Contrato + Proposta|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Infraestrutura existente|>>]] %%nav%%
+
 ## notas
 
 

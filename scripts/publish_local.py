@@ -21,7 +21,7 @@ for rel in allfiles: byname.setdefault(os.path.basename(rel), []).append(rel)
 ativ = []
 for rel, p in allfiles.items():
     if rel.startswith("04 projetos/atividades/") and rel.endswith(".md"):
-        m, _ = meta(p); m["_name"] = os.path.basename(rel)[:-3]; ativ.append(m)
+        m, _ = meta(p); m["_name"] = os.path.basename(rel)[:-3]; m["_path"] = rel[:-3]; ativ.append(m)
 def ln(v): return re.sub(r"^\[\[|\]\]$", "", str(v)).split("|")[0]
 def of(proj): return [x for x in ativ if any(ln(p) == proj for p in x.get("projects") or [])]
 def bar(ok, tot, mini=False):

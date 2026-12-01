@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Orçamentos e pagamentos|<<]] · [[04 projetos/atividades/Elma Maria/Documentação do terreno|>>]] %%nav%%
+
 ## notas
 
 

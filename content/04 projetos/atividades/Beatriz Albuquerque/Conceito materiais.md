@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Rascunhos - Diagramas de terreno|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Diagrama de massas|>>]] %%nav%%
+
 ## notas
 
 

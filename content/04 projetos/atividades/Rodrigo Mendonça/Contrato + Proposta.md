@@ -19,6 +19,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Análise de código de obras|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Guia de conceito e partido|>>]] %%nav%%
+
 ## notas
 
 

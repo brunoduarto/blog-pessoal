@@ -17,6 +17,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Reuniões semanais|<<]] · [[04 projetos/atividades/Elma Maria/Licenciamento prefeitura|>>]] %%nav%%
+
 ## notas
 
 

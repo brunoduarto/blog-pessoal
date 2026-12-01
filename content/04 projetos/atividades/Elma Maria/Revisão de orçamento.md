@@ -20,6 +20,8 @@ status_notion: Incompleto
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Pré-projeto|<<]] · [[04 projetos/atividades/Elma Maria/Termo de abertura do projeto|>>]] %%nav%%
+
 ## notas
 
 

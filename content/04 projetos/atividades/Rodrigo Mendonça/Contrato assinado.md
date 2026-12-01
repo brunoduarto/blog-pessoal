@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Especificações finais|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Cronograma de projeto|>>]] %%nav%%
+
 ## notas
 
 

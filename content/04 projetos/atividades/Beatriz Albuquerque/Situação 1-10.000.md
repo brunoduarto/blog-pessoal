@@ -18,6 +18,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Projeto elétrico 1-50|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Coordenação estrutural + pacote arquitetônico p - engenheiro|>>]] %%nav%%
+
 ## notas
 
 

@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Licenciamento prefeitura|<<]] · [[04 projetos/atividades/Elma Maria/Reunião pré-obra|>>]] %%nav%%
+
 ## notas
 
 

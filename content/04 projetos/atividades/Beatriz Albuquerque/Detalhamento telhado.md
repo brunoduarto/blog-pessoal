@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Cortes 1-50|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Elevações 1-50|>>]] %%nav%%
+
 ## notas
 
 

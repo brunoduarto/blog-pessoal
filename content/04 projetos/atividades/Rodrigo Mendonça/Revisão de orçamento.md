@@ -20,6 +20,8 @@ status_notion: Incompleto
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Pré-projeto|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Termo de abertura do projeto|>>]] %%nav%%
+
 ## notas
 
 

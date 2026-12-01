@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Programação|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Revisão de orçamento|>>]] %%nav%%
+
 ## notas
 
 

@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Contrato + Proposta|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Infraestrutura existente|>>]] %%nav%%
+
 ## notas
 
 

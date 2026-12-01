@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Contratação consultores (estrutural, mecânico, elétrico, hidrossanitário, energia, solar)|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Memorial descritivo|>>]] %%nav%%
+
 ## notas
 
 

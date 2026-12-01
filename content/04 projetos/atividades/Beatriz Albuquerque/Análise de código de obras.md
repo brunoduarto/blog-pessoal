@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Acessos preliminares - Layout das ruas|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Contrato + Proposta|>>]] %%nav%%
+
 ## notas
 Link to your code checklist here...
 

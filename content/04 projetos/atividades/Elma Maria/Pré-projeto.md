@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Programação|<<]] · [[04 projetos/atividades/Elma Maria/Revisão de orçamento|>>]] %%nav%%
+
 ## notas
 
 

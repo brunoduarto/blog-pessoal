@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Contrato + Proposta|<<]] · [[04 projetos/atividades/Elma Maria/Infraestrutura existente|>>]] %%nav%%
+
 ## notas
 
 

@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Coordenação estrutural + pacote arquitetônico p - engenheiro|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Detalhamento portas + janelas|>>]] %%nav%%
+
 ## notas
 
 

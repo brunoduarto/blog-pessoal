@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Documentos completos|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Contrato assinado|>>]] %%nav%%
+
 ## notas
 
 

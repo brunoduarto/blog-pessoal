@@ -17,6 +17,8 @@ dateModified: '2022-02-28T09:00:00.000-03:00'
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Situação 1-10.000|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Detalhamento de interiores|>>]] %%nav%%
+
 ## notas
 
 

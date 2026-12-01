@@ -18,6 +18,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Memorial descritivo|<<]] · [[04 projetos/atividades/Elma Maria/Paleta de materiais|>>]] %%nav%%
+
 ## notas
 
 

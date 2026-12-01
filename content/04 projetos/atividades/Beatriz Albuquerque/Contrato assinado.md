@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Especificações finais|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Cronograma de projeto|>>]] %%nav%%
+
 ## notas
 
 

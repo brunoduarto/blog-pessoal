@@ -18,6 +18,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Projeto elétrico 1-50|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Coordenação estrutural + pacote arquitetônico p - engenheiro|>>]] %%nav%%
+
 ## notas
 
 

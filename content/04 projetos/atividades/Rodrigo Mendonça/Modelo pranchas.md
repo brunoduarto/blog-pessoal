@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Estudos de forma, diretrizes e conceitos|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Rascunhos - Diagramas de terreno|>>]] %%nav%%
+
 ## notas
 
 

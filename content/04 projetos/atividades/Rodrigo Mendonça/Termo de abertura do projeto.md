@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Revisão de orçamento|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Análise do terreno|>>]] %%nav%%
+
 ## notas
 Attach your client authorization letter template here...
 

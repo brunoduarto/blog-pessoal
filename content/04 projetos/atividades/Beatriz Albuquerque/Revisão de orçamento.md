@@ -20,6 +20,8 @@ status_notion: Incompleto
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Pré-projeto|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Termo de abertura do projeto|>>]] %%nav%%
+
 ## notas
 
 

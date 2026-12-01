@@ -18,6 +18,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Análise do terreno|<<]] · [[04 projetos/atividades/Elma Maria/Processos topográficos|>>]] %%nav%%
+
 ## notas
 
 

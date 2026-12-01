@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Modelos de projeto|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Rascunho - Diagramas de plantas|>>]] %%nav%%
+
 ## notas
 
 

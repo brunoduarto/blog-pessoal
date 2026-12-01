@@ -17,6 +17,8 @@ status_notion: Em progresso
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Análise de código de obras|>>]] %%nav%%
+
 ## notas
 
 

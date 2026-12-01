@@ -216,34 +216,96 @@ $barra: 240px;
   margin-top: 1rem;
 }
 .dq-card {
+  // tons suaves e translúcidos; a cor de cada fase vem de --c
+  --c: #e5383b;
   position: relative;
-  padding: 1rem 1.3rem 0.9rem;
-  border-radius: 8px;
-  border: 2px solid rgba(0, 0, 0, 0.08);
-  color: #fff4f2;
-  transition: transform 0.15s ease;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--dark);
+  transition: background 0.15s ease, transform 0.15s ease;
   &:hover {
-    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--c) 22%, transparent);
+    transform: translateY(-1px);
+  }
+  & > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 1.3rem 0.9rem;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      // seta que gira quando abre
+      content: "›";
+      position: absolute;
+      top: 0.8rem;
+      right: 1.1rem;
+      font-size: 1.4rem;
+      color: var(--c);
+      transition: transform 0.2s ease;
+    }
+  }
+  &[open] > summary::after {
+    transform: rotate(90deg);
   }
   & .dq-label {
-    color: rgba(255, 244, 242, 0.75);
+    color: var(--c);
   }
   & h3 {
     font-family: var(--headerFont);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     margin: 0.15rem 0 0.2rem;
-    color: #fff;
+    color: var(--dark);
   }
   & p {
     margin: 0 0 0.7rem;
     font-size: 0.9rem;
-    opacity: 0.85;
+    color: var(--gray);
   }
-  &.dq-f1 { background: #e5383b; }
-  &.dq-f2 { background: #c1121f; }
-  &.dq-f3 { background: #9d0208; }
-  &.dq-f4 { background: #6a040f; }
-  &.dq-f5 { background: #370617; }
+  &.dq-f1 { --c: #ff8a80; }
+  &.dq-f2 { --c: #f26d6d; }
+  &.dq-f3 { --c: #e5383b; }
+  &.dq-f4 { --c: #c0394f; }
+  &.dq-f5 { --c: #9e3a5a; }
+}
+.dq-etapas {
+  list-style: none;
+  margin: 0;
+  padding: 0.2rem 1.3rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  & > li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0;
+    margin: 0;
+    font-size: 0.92rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--c) 18%, transparent);
+    &:last-child {
+      border-bottom: none;
+    }
+    & > a {
+      flex: 1;
+      color: var(--dark);
+      background: none;
+      padding: 0;
+      &:hover {
+        color: var(--c);
+      }
+    }
+    & > span:not(.list-bullet) {
+      font-family: var(--codeFont);
+      font-size: 0.68rem;
+      color: var(--gray);
+    }
+    & > .list-bullet {
+      display: none;
+    }
+  }
 }
 .dq-meter {
   display: grid;
@@ -260,12 +322,12 @@ $barra: 240px;
 .dq-bar {
   height: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.22);
+  background: color-mix(in srgb, var(--c, var(--secondary)) 22%, transparent);
   overflow: hidden;
   & > i {
     display: block;
     height: 100%;
-    background: #fff;
+    background: var(--c, var(--secondary));
   }
 }
 .dq-chip {
@@ -314,5 +376,55 @@ body[data-slug^="portal/"] {
   }
   & table {
     background: var(--light);
+  }
+}
+
+// botão "revisar" (portal)
+a.dq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+  color: var(--secondary);
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  &::before {
+    content: "✎";
+  }
+  & > svg {
+    display: none; // sem o ícone de link externo
+  }
+  &:hover {
+    background: var(--secondary);
+    color: #fff;
+  }
+}
+
+// botões << >> das páginas de atividade (primeiro parágrafo da página)
+body[data-slug^="04-projetos/atividades/"] article .markdown-rendered > .el-p:first-child > p {
+  display: flex;
+  gap: 0.5rem;
+  & > a.internal {
+    display: inline-block;
+    min-width: 2.4rem;
+    text-align: center;
+    padding: 0.15rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--lightgray);
+    background: color-mix(in srgb, var(--secondary) 6%, transparent);
+    font-family: var(--codeFont);
+    font-weight: 600;
+    color: var(--secondary);
+    &:hover {
+      border-color: var(--secondary);
+      background: color-mix(in srgb, var(--secondary) 15%, transparent);
+    }
   }
 }

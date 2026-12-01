@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Coordenação estrutural + pacote arquitetônico p - engenheiro|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Detalhamento portas + janelas|>>]] %%nav%%
+
 ## notas
 
 

@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Elma Maria/Contratação consultores (estrutural, mecânico, elétrico, hidrossanitário, energia, solar)|<<]] · [[04 projetos/atividades/Elma Maria/Memorial descritivo|>>]] %%nav%%
+
 ## notas
 
 

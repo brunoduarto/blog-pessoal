@@ -17,6 +17,8 @@ completedDate: 2026-03-03
 publish: true
 ---
 
+[[04 projetos/atividades/Rodrigo Mendonça/Tabelas, planilhas, orçamentos, cronogramas|<<]] · [[04 projetos/atividades/Rodrigo Mendonça/Cortes 1-50|>>]] %%nav%%
+
 ## notas
 
 

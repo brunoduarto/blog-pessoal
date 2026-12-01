@@ -18,6 +18,8 @@ status_notion: Completo
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Revisão de orçamento|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Análise do terreno|>>]] %%nav%%
+
 ## notas
 Attach your client authorization letter template here...
 

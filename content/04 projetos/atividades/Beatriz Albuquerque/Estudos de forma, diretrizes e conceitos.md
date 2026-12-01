@@ -17,6 +17,8 @@ completedDate: 2022-02-28
 publish: true
 ---
 
+[[04 projetos/atividades/Beatriz Albuquerque/Conceito estrutural|<<]] · [[04 projetos/atividades/Beatriz Albuquerque/Modelo pranchas|>>]] %%nav%%
+
 ## notas
 
 
