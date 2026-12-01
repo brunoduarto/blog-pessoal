@@ -19,30 +19,31 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
+      header: PT Serif
       body: Source Sans Pro
       code: IBM Plex Mono
     colors:
+      # preto e vermelho (claro: papel + vermelho; escuro: preto + vermelho)
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f7f4ee"
+        lightgray: "#e4ddd3"
+        gray: "#857b74"
+        darkgray: "#2f2a27"
+        dark: "#141110"
+        secondary: "#c1121f"
+        tertiary: "#e5383b"
+        highlight: rgba(193, 18, 31, 0.08)
+        textHighlight: "#e5383b44"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#0b0a0a"
+        lightgray: "#2a2222"
+        gray: "#8c8282"
+        darkgray: "#d8d0d0"
+        dark: "#f3eded"
+        secondary: "#e5383b"
+        tertiary: "#ff6b6b"
+        highlight: rgba(229, 56, 59, 0.12)
+        textHighlight: "#e5383b55"
   links:
     markdownLinkResolution: shortest
   contentIndex:

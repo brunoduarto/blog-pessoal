@@ -1,6 +1,8 @@
 """Simula o Quartz Syncer: copia do vault para content/ as notas com publish: true,
 os .base/.canvas que elas linkam, e troca dataviewjs por HTML estático."""
 import os, re, sys, yaml, json, html, shutil, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import duarq_html
 VAULT, CONTENT = sys.argv[1], sys.argv[2]
 FM = re.compile(r"^---\n(.*?)\n---\n", re.S)
 FASES = ["Estudos preliminares","Bases e rascunhos","Desenvolvimento de projeto","Documentos de construção","Acompanhamento de obra"]
@@ -66,8 +68,12 @@ for rel, p in allfiles.items():
     name = os.path.basename(rel)[:-3]
     def rep(mm):
         b = mm.group(1)
-        if "const proj" in b and "aprovar" in b: return portal(b) + "\n\n*valores do último sync*\n"
+        if "const proj" in b and "aprovar" in b:
+            proj = re.search(r'const proj = "([^"]+)"', b).group(1); dom = re.search(r'const dominio = "([^"]+)"', b).group(1)
+            return (duarq_html.painel(of(proj), True, "estúdio duarq · área do cliente") + "\n\n## etapas para acompanhar\n"
+                    + duarq_html.etapas(of(proj), proj, dom) + "\n")
         if "projetos =" in b and "curto" in b: return matriz() + "\n\n*valores do último sync*\n"
+        if "painel(" in b: return duarq_html.painel(of(name), False, "progresso do projeto") + "\n"
         return progresso(name) + "\n\n*valores do último sync*\n"
     t = BLOCK.sub(rep, t)
     for lk in LINK.findall(re.sub(r"```.*?```", "", t, flags=re.S)):
